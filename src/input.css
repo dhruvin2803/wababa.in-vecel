@@ -7,47 +7,47 @@
 @layer base {
   :root {
     --background: oklch(1 0 0);
-    --surface: oklch(0.985 0.005 150);
-    --foreground: oklch(0.22 0.06 155);
+    --surface:oklch(0.985 0.005 220);
+    --foreground:oklch(0.26 0.03 220);
 
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.22 0.06 155);
+    --card-foreground:oklch(0.26 0.03 220);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.22 0.06 155);
+    --popover-foreground:oklch(0.26 0.03 220);
 
-    --primary: oklch(0.45 0.14 152);          /* WhatsApp deep green */
-    --primary-foreground: oklch(0.985 0.003 152);
-    --primary-glow: oklch(0.65 0.18 152);
+    --primary:oklch(0.5 0.16 148);          /* WhatsApp deep green */
+    --primary-foreground:oklch(0.985 0.01 148);
+    --primary-glow:oklch(0.653 0.184 148);
 
-    --secondary: oklch(0.97 0.02 152);
-    --secondary-foreground: oklch(0.3 0.09 155);
+    --secondary:oklch(0.97 0.02 148);
+    --secondary-foreground:oklch(0.32 0.05 220);
 
-    --muted: oklch(0.965 0.015 152);
-    --muted-foreground: oklch(0.5 0.03 155);
+    --muted:oklch(0.965 0.012 210);
+    --muted-foreground:oklch(0.5 0.025 220);
 
-    --accent: oklch(0.6 0.18 152);           /* bright WhatsApp green accent */
+    --accent:oklch(0.68 0.2 148);           /* bright WhatsApp green accent */
     --accent-foreground: oklch(1 0 0);
 
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.984 0.003 247.858);
 
-    --success: oklch(0.6 0.15 152);
+    --success:oklch(0.6 0.16 148);
     --success-foreground: oklch(1 0 0);
     --warning: oklch(0.75 0.15 85);
     --warning-foreground: oklch(1 0 0);
 
-    --border: oklch(0.92 0.02 152);
-    --input: oklch(0.92 0.02 152);
-    --ring: oklch(0.6 0.18 152);
+    --border:oklch(0.92 0.015 210);
+    --input:oklch(0.92 0.015 210);
+    --ring:oklch(0.653 0.184 148);
 
     /* panel / glass borders — used instead of --border on floating white panels */
-    --panel-border: oklch(0.3 0.09 155 / 0.08);
-    --panel-border-strong: oklch(0.3 0.09 155 / 0.12);
+    --panel-border:oklch(0.26 0.03 220 / 0.08);
+    --panel-border-strong:oklch(0.26 0.03 220 / 0.12);
 
     --radius: 0.625rem;
 
-    --wa-green: oklch(0.6 0.15 152);
-    --wa-green-soft: oklch(0.6 0.15 152 / 0.12);
+    --wa-green:oklch(0.653 0.184 148);
+    --wa-green-soft:oklch(0.653 0.184 148 / 0.12);
 
     --wa-blue: oklch(0.55 0.2 260);
     --wa-blue-soft: oklch(0.55 0.2 260 / 0.12);
@@ -64,9 +64,9 @@
     --radius-3xl: calc(var(--radius) + 12px);
     --radius-4xl: calc(var(--radius) + 16px);
 
-    --shadow-elegant: 0 30px 80px -30px oklch(0.3 0.09 155 / 0.35);
-    --shadow-soft: 0 10px 40px -20px oklch(0.3 0.09 155 / 0.25);
-    --shadow-glow: 0 0 0 1px oklch(0.7 0.16 152 / 0.25), 0 4px 16px -4px oklch(0.3 0.09 155 / 0.3);
+    --shadow-elegant:0 30px 80px -30px oklch(0.26 0.03 220 / 0.35);
+    --shadow-soft:0 10px 40px -20px oklch(0.26 0.03 220 / 0.25);
+    --shadow-glow:0 0 0 1px oklch(0.7 0.2 148 / 0.25), 0 4px 16px -4px oklch(0.26 0.03 220 / 0.3);
 
     --section-blend: linear-gradient(
       180deg,
@@ -77,7 +77,7 @@
 
     --noise: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwLjA2IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCglMjNuKScvPjwvc3ZnPg==");
 
-    --login-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2325D366' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4h-4zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    --login-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230aad49' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4h-4zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 
   * {

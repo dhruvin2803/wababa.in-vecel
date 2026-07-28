@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="./dist/styles.css" />
+  <style>
+    .navlogo{filter:drop-shadow(0 2px 10px rgba(10,173,73,.38));transition:filter .3s ease, transform .3s ease;}
+    .group:hover .navlogo{filter:drop-shadow(0 4px 16px rgba(10,173,73,.6));}
+  </style>
 </head>
 <body class="min-h-screen bg-background text-foreground antialiased">
   <div class="min-h-screen relative">
@@ -18,7 +22,7 @@
     <header class="sticky top-0 z-50 w-full border-b border-border bg-background/70 backdrop-blur-xl transition-all">
       <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <a href="#" class="flex items-center gap-2.5 group">
-          <img src="wababa.png" alt="WABABA" class="h-16 w-auto group-hover:scale-105 transition-transform duration-300" />
+          <img src="wababa.png" alt="WABABA" class="navlogo h-16 w-auto group-hover:scale-105 transition-transform duration-300" />
         </a>
 
         <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -314,7 +318,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-5xl mx-auto relative mt-8 z-10 pl-10 md:pl-0">
           <svg class="hidden md:block absolute top-[70px] left-[12.5%] w-[75%] h-[2px] -z-10 pointer-events-none overflow-visible stroke-primary/20" fill="none">
             <line x1="0" y1="0" x2="100%" y2="0" stroke-width="2.5" stroke-dasharray="6 6" class="animate-[dash_2s_linear_infinite]"></line>
-            <line x1="0" y1="0" x2="100%" y2="0" stroke-width="2.5" stroke="url(#neonGlow)" class="stroke-primary filter drop-shadow-[0_0_8px_rgba(37,211,102,0.6)]" style="stroke-dasharray:150 1000;animation:workflow-flow 8s linear infinite"></line>
+            <line x1="0" y1="0" x2="100%" y2="0" stroke-width="2.5" stroke="url(#neonGlow)" class="stroke-primary filter drop-shadow-[0_0_8px_rgba(10,173,73,0.6)]" style="stroke-dasharray:150 1000;animation:workflow-flow 8s linear infinite"></line>
             <defs><linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--primary)"></stop><stop offset="100%" stop-color="var(--accent)"></stop></linearGradient></defs>
           </svg>
           <div class="md:hidden absolute top-[20px] bottom-[20px] left-[20px] w-[2px] bg-gradient-to-b from-primary via-primary/50 to-amber-500/50 -z-10"></div>
