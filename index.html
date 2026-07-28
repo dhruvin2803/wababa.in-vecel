@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WABABA — WhatsApp Campaign Manager for Businesses</title>
+  <meta name="description" content="Send bulk WhatsApp campaigns, manage inbound conversations, automate replies, and grow your customer base — all from one dashboard powered by the WhatsApp Business Cloud API." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2325D366'%3E%3Cpath d='M12 2a10 10 0 00-8.7 15l-1.3 5 5.1-1.3A10 10 0 1012 2z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./dist/styles.css" />
+</head>
+<body class="min-h-screen bg-background text-foreground antialiased">
+  <div class="min-h-screen relative">
+
+    <!-- ── TOP NAV ── -->
+    <header class="sticky top-0 z-50 w-full border-b border-border bg-background/70 backdrop-blur-xl transition-all">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-display font-black text-lg tracking-tight bg-gradient-to-r from-foreground via-foreground to-primary/80 bg-clip-text text-transparent">WABABA</span>
+            <span class="block text-[9px] text-primary font-bold tracking-widest uppercase">WhatsApp Cloud API</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <a href="#features" class="hover:text-foreground hover:translate-y-[-1px] transition-all">Features</a>
+          <a href="#workflow" class="hover:text-foreground hover:translate-y-[-1px] transition-all">Workflows</a>
+          <a href="#bento" class="hover:text-foreground hover:translate-y-[-1px] transition-all">Workspace</a>
+          <a href="#pricing" class="hover:text-foreground hover:translate-y-[-1px] transition-all">Pricing</a>
+          <a href="#faq" class="hover:text-foreground hover:translate-y-[-1px] transition-all">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2 md:gap-3">
+          <a href="https://whatsapp.bhayaniinnovations.com/login" class="text-[10px] md:text-xs font-bold uppercase tracking-wider px-3 py-2 md:px-5 md:py-2.5 rounded-lg md:rounded-xl border border-border hover:bg-secondary transition-colors">
+            Sign In
+          </a>
+          <a href="https://whatsapp.bhayaniinnovations.com/login" class="text-[10px] md:text-xs font-bold uppercase tracking-wider px-3 py-2 md:px-5 md:py-2.5 rounded-lg md:rounded-xl bg-primary text-primary-foreground hover:bg-primary/95 transition-all shadow-md shadow-primary/10 hover:shadow-primary/25">
+            Get Started
+          </a>
+
+          <button id="menuBtn" class="flex md:hidden items-center justify-center p-2 rounded-lg border border-border text-foreground bg-background hover:bg-secondary transition-colors" aria-label="Toggle mobile menu">
+            <i id="iconMenu" data-lucide="menu" class="w-4 h-4"></i>
+            <i id="iconX" data-lucide="x" class="w-4 h-4 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── MOBILE NAV DRAWER ── -->
+    <div id="mobileDrawer" class="hidden fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-2xl transition-all duration-300 ease-in-out">
+      <div class="flex flex-col h-full pt-24 px-6 pb-8 justify-between">
+        <nav class="flex flex-col gap-6 text-base font-bold uppercase tracking-wider text-foreground">
+          <a href="#features" data-close-menu class="py-2 border-b border-border/60 hover:text-primary transition-colors">Features</a>
+          <a href="#workflow" data-close-menu class="py-2 border-b border-border/60 hover:text-primary transition-colors">Workflows</a>
+          <a href="#bento" data-close-menu class="py-2 border-b border-border/60 hover:text-primary transition-colors">Workspace</a>
+          <a href="#pricing" data-close-menu class="py-2 border-b border-border/60 hover:text-primary transition-colors">Pricing</a>
+          <a href="#faq" data-close-menu class="py-2 border-b border-border/60 hover:text-primary transition-colors">FAQ</a>
+        </nav>
+        <div class="flex flex-col gap-3">
+          <a href="https://whatsapp.bhayaniinnovations.com/login" data-close-menu class="w-full text-center py-3.5 rounded-xl border border-border font-bold text-sm uppercase tracking-wide hover:bg-secondary transition-colors">Sign In</a>
+          <a href="https://whatsapp.bhayaniinnovations.com/login" data-close-menu class="w-full text-center py-3.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm uppercase tracking-wide hover:bg-primary/95 transition-all shadow-lg shadow-primary/10">Get Started</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section class="relative pt-12 pb-24 px-6 overflow-hidden">
+      <!-- DotGrid -->
+      <div class="absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,var(--background)_100%)]"></div>
+        <div class="absolute top-[10%] left-[5%] w-12 h-12 bg-primary/20 rounded-2xl blur-md border border-primary/20 animate-float-1 pointer-events-none"></div>
+        <div class="absolute top-[50%] right-[10%] w-16 h-16 bg-accent/20 rounded-full blur-lg border border-accent/25 animate-float-2 pointer-events-none"></div>
+        <div class="absolute bottom-[20%] left-[15%] w-14 h-14 bg-emerald-500/15 rounded-3xl blur-md border border-emerald-500/20 animate-float-3 pointer-events-none"></div>
+        <div class="absolute top-[25%] right-[30%] w-10 h-10 bg-cyan-500/20 rounded-xl blur-sm border border-cyan-500/20 animate-float-1 pointer-events-none"></div>
+      </div>
+
+      <div class="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse" style="animation-duration:8s"></div>
+      <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-5 text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[11px] font-bold tracking-wider uppercase animate-fade-in-up">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Trusted by Growing Businesses
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] text-foreground">
+            <span class="inline-block overflow-hidden py-1"><span class="animate-spring-up inline-block">WhatsApp</span></span>
+            <span class="inline-block overflow-hidden py-1"><span class="animate-spring-up animate-spring-up-delay-1 inline-block">Campaigns</span></span>
+            <span class="inline-block overflow-hidden py-1"><span class="animate-spring-up animate-spring-up-delay-2 inline-block text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Reimagined</span></span>
+          </h1>
+
+          <p class="text-sm md:text-base text-muted-foreground leading-relaxed max-w-lg">
+            The easiest way to send WhatsApp messages to all your customers at once — schedule promotions, follow up automatically, and manage every chat from one simple dashboard.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <a href="https://whatsapp.bhayaniinnovations.com/login" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm tracking-wide hover:bg-primary/95 hover:translate-y-[-2px] transition-all shadow-xl shadow-primary/20 hover:shadow-primary/30 flex items-center justify-center gap-2 group">
+              Launch Your First Campaign
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="#workflow" class="w-full sm:w-auto px-7 py-4 rounded-xl border border-border text-center font-bold text-sm tracking-wide hover:bg-secondary/80 transition-colors">
+              See Interactive Demo
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-border/60">
+            <div>
+              <div class="text-2xl font-black text-foreground">98%</div>
+              <div class="text-[10px] uppercase font-bold tracking-wider text-muted-foreground">98 in 100 Read It</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-foreground">10x</div>
+              <div class="text-[10px] uppercase font-bold tracking-wider text-muted-foreground">More Clicks Than Email</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-foreground">&#8377;0</div>
+              <div class="text-[10px] uppercase font-bold tracking-wider text-muted-foreground">No Hidden Markups</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journey Simulator -->
+        <div class="lg:col-span-7 w-full flex justify-center lg:justify-end relative">
+          <div class="tilt-card w-full max-w-[620px] rounded-3xl border border-panel-border bg-card/60 backdrop-blur-md p-5 sm:p-7 shadow-2xl relative overflow-hidden group glow-card flex flex-col gap-6">
+            <div class="absolute inset-0 bg-noise opacity-[0.02] pointer-events-none"></div>
+
+            <div class="flex items-center justify-between pb-3 border-b border-border/60">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1.5 animate-pulse">
+                <i data-lucide="activity" class="w-3.5 h-3.5 animate-spin" style="animation-duration:4s"></i>
+                Live Campaign Simulator
+              </span>
+              <button id="pauseBtn" class="px-2.5 py-1 rounded-lg bg-secondary text-[10px] font-bold uppercase tracking-wider hover:bg-border transition-colors text-foreground">&#9208; Pause</button>
+            </div>
+
+            <div class="relative flex justify-between items-center z-10 w-full px-2 sm:px-4">
+              <div class="absolute top-[16px] left-[10%] right-[10%] h-[2px] bg-border -z-10"></div>
+              <div id="journeyProgress" class="absolute top-[16px] left-[10%] h-[2px] bg-primary/70 transition-all duration-500 -z-10" style="width:0%"></div>
+
+              <button class="journey-step flex flex-col items-center gap-2 group focus:outline-none">
+                <div class="journey-dot w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 bg-primary border-primary text-primary-foreground scale-110 shadow-lg shadow-primary/20"><i data-lucide="code" class="w-4 h-4"></i></div>
+                <span class="journey-label text-[9px] font-bold uppercase tracking-wider transition-colors hidden sm:block text-primary">1. Write</span>
+              </button>
+              <button class="journey-step flex flex-col items-center gap-2 group focus:outline-none">
+                <div class="journey-dot w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 bg-background border-border text-muted-foreground"><i data-lucide="send" class="w-4 h-4"></i></div>
+                <span class="journey-label text-[9px] font-bold uppercase tracking-wider transition-colors hidden sm:block text-muted-foreground">2. Send</span>
+              </button>
+              <button class="journey-step flex flex-col items-center gap-2 group focus:outline-none">
+                <div class="journey-dot w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 bg-background border-border text-muted-foreground"><i data-lucide="check-check" class="w-4 h-4"></i></div>
+                <span class="journey-label text-[9px] font-bold uppercase tracking-wider transition-colors hidden sm:block text-muted-foreground">3. Opened</span>
+              </button>
+              <button class="journey-step flex flex-col items-center gap-2 group focus:outline-none">
+                <div class="journey-dot w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 bg-background border-border text-muted-foreground"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                <span class="journey-label text-[9px] font-bold uppercase tracking-wider transition-colors hidden sm:block text-muted-foreground">4. Clicked</span>
+              </button>
+              <button class="journey-step flex flex-col items-center gap-2 group focus:outline-none">
+                <div class="journey-dot w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 bg-background border-border text-muted-foreground"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+                <span class="journey-label text-[9px] font-bold uppercase tracking-wider transition-colors hidden sm:block text-muted-foreground">5. Replied</span>
+              </button>
+            </div>
+
+            <div class="min-h-[230px] rounded-2xl bg-secondary/40 border border-border/80 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+              <div class="absolute inset-0 bg-noise opacity-[0.01] pointer-events-none"></div>
+
+              <!-- Panel 0 -->
+              <div class="journey-panel space-y-4 animate-scale-in text-left">
+                <div class="flex justify-between items-center text-[10px] font-bold text-muted-foreground border-b border-border pb-2">
+                  <span>1. WRITE YOUR MESSAGE</span>
+                  <span class="font-mono bg-green-500/10 text-green-600 px-2 py-0.5 rounded-full text-[9px]">READY TO SEND</span>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-xs"><span class="font-mono text-muted-foreground">Message Name:</span><span class="ml-2 font-bold font-mono text-foreground">festive_season_offer</span></div>
+                  <div class="p-3 rounded-xl bg-background border border-border text-xs leading-relaxed text-foreground font-mono">
+                    Hi <span class="font-bold text-primary animate-pulse">{{1}}</span>! &#129680; Get ready for Diwali with a <span class="font-bold text-primary animate-pulse">{{2}} discount</span> on all items. Click link to buy now!
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div class="p-2 rounded-lg border border-border bg-background"><span class="text-[9px] text-muted-foreground block font-mono">Customer Name:</span><span class="text-xs font-bold text-primary">Arjun Patel</span></div>
+                    <div class="p-2 rounded-lg border border-border bg-background"><span class="text-[9px] text-muted-foreground block font-mono">Discount Amount:</span><span class="text-xs font-bold text-primary">20%</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 1 -->
+              <div class="journey-panel hidden space-y-4 animate-scale-in text-left">
+                <div class="flex justify-between items-center text-[10px] font-bold text-muted-foreground border-b border-border pb-2">
+                  <span>2. SENDING TO YOUR CUSTOMERS</span>
+                  <span class="font-mono bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[9px]">SENDING...</span>
+                </div>
+                <div class="relative h-24 flex items-center justify-between px-8 bg-background border border-border rounded-xl mt-4">
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/20 animate-float-1"><i data-lucide="send" class="w-4 h-4"></i></div>
+                    <span class="text-[8px] font-mono text-muted-foreground">Sending</span>
+                  </div>
+                  <div class="flex-1 flex justify-around relative">
+                    <div class="w-1.5 h-1.5 bg-primary rounded-full animate-ping"></div>
+                    <div class="w-1.5 h-1.5 bg-primary rounded-full animate-ping" style="animation-delay:200ms"></div>
+                    <div class="w-1.5 h-1.5 bg-primary rounded-full animate-ping" style="animation-delay:400ms"></div>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <div class="w-8 h-8 rounded-full border border-border bg-secondary flex items-center justify-center font-bold text-[10px] text-foreground shadow-sm relative">A<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-green-500 rounded-full border border-background animate-pulse"></span></div>
+                    <div class="w-8 h-8 rounded-full border border-border bg-secondary flex items-center justify-center font-bold text-[10px] text-foreground shadow-sm relative">R<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-green-500 rounded-full border border-background animate-pulse"></span></div>
+                    <div class="w-8 h-8 rounded-full border border-border bg-secondary flex items-center justify-center font-bold text-[10px] text-foreground shadow-sm relative">D<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-green-500 rounded-full border border-background animate-pulse"></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2 -->
+              <div class="journey-panel hidden space-y-3 animate-scale-in text-left">
+                <div class="flex justify-between items-center text-[10px] font-bold text-muted-foreground border-b border-border pb-2">
+                  <span>3. WHO OPENED YOUR MESSAGE</span>
+                  <span class="font-mono text-primary text-[9px] font-bold">98% Open Rate</span>
+                </div>
+                <div class="space-y-2 mt-2">
+                  <div class="flex justify-between items-center p-2 rounded-xl bg-background border border-border text-xs"><span class="font-semibold text-foreground">Arjun Patel</span><div class="flex items-center gap-2"><span class="text-[10px] text-muted-foreground font-mono">Opened / Read</span><i data-lucide="check-check" class="w-4 h-4 text-[#34B7F1]"></i></div></div>
+                  <div class="flex justify-between items-center p-2 rounded-xl bg-background border border-border text-xs"><span class="font-semibold text-foreground">Riya Sharma</span><div class="flex items-center gap-2"><span class="text-[10px] text-muted-foreground font-mono">Opened / Read</span><i data-lucide="check-check" class="w-4 h-4 text-[#34B7F1]"></i></div></div>
+                  <div class="flex justify-between items-center p-2 rounded-xl bg-background border border-border text-xs"><span class="font-semibold text-foreground">Dev Verma</span><div class="flex items-center gap-2"><span class="text-[10px] text-muted-foreground font-mono">Delivered</span><i data-lucide="check-check" class="w-4 h-4 text-muted-foreground/60"></i></div></div>
+                </div>
+              </div>
+
+              <!-- Panel 3 -->
+              <div class="journey-panel hidden space-y-4 animate-scale-in text-left">
+                <div class="flex justify-between items-center text-[10px] font-bold text-muted-foreground border-b border-border pb-2">
+                  <span>4. CUSTOMER TAPS YOUR BUTTON</span>
+                  <span class="font-mono bg-cyan-500/10 text-cyan-600 px-2 py-0.5 rounded-full text-[9px]">CLICK TRACKED</span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                  <div class="p-3 bg-white border border-border rounded-2xl shadow-sm max-w-[280px] self-start relative">
+                    <span class="block font-bold text-primary text-[8px] mb-0.5">Your Message</span>
+                    <p class="text-[10px] text-foreground leading-normal">Hi Arjun! &#129680; Get ready for Diwali with a 20% discount on all items. Click link to buy now!</p>
+                    <div class="mt-2 border-t border-border/80 pt-2">
+                      <div class="w-full py-1.5 rounded bg-secondary/80 text-primary font-bold text-[9px] border border-primary/10 flex items-center justify-center gap-1.5 shadow-sm relative group overflow-hidden">
+                        <i data-lucide="zap" class="w-3 h-3 text-accent animate-pulse"></i>
+                        Claim 20% Discount &#128717;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex-1 w-full p-3 rounded-xl bg-black text-[#10B981] font-mono text-[9px] leading-relaxed border border-white/10 min-h-[90px] flex flex-col justify-center">
+                    <div>&gt; Arjun tapped "Claim Discount"</div>
+                    <div class="text-white/60">&gt; Phone: +91 98230...</div>
+                    <div>&gt; Button: "Claim 20% Discount"</div>
+                    <div class="text-primary">&gt; Saved to your reports dashboard</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 4 -->
+              <div class="journey-panel hidden space-y-3 animate-scale-in text-left">
+                <div class="flex justify-between items-center text-[10px] font-bold text-muted-foreground border-b border-border pb-2">
+                  <span>5. CUSTOMER REPLIES &amp; YOUR TEAM FOLLOWS UP</span>
+                  <span class="font-mono bg-green-500/10 text-green-600 px-2 py-0.5 rounded-full text-[9px]">SAVED</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                  <div class="space-y-2 p-2.5 bg-background border border-border rounded-xl">
+                    <div class="p-1.5 bg-secondary text-[9px] rounded-lg max-w-[85%] self-start text-foreground leading-snug">"I'm interested! Is this offer valid on shipping too?"</div>
+                    <div class="p-1.5 bg-primary text-primary-foreground text-[9px] rounded-lg max-w-[85%] ml-auto text-right leading-snug">"Yes, Arjun! Free shipping is included. Click here to check out."</div>
+                  </div>
+                  <div class="p-3 bg-secondary/50 rounded-xl border border-border text-[10px] space-y-1.5 flex flex-col justify-center">
+                    <div class="flex items-center justify-between text-foreground"><span>Label:</span><span class="px-1.5 py-0.5 bg-green-500/10 text-green-600 rounded font-bold uppercase text-[8px]">Hot Lead</span></div>
+                    <div class="flex items-center justify-between text-foreground"><span>Assigned To:</span><span class="px-1.5 py-0.5 bg-blue-500/10 text-blue-600 rounded font-bold uppercase text-[8px]">Sales Queue</span></div>
+                    <div class="flex items-center justify-between text-foreground border-t border-border pt-1.5"><span>Status:</span><span class="font-mono text-primary font-bold text-[9px]">Active</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARQUEE ── -->
+    <section class="py-10 border-b border-border bg-secondary/40 overflow-hidden relative">
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
+      <div class="flex select-none overflow-hidden">
+        <div class="flex gap-16 items-center shrink-0 animate-marquee min-w-full">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="shield-check" class="w-4 h-4 text-primary"></i><span>Official WhatsApp Business</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="zap" class="w-4 h-4 text-primary"></i><span>Instant Message Delivery</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="database" class="w-4 h-4 text-primary"></i><span>Customer Contact Sync</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="users" class="w-4 h-4 text-primary"></i><span>Upload Contacts via Spreadsheet</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4 text-primary"></i><span>See Who Read Your Messages</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="clock" class="w-4 h-4 text-primary"></i><span>Auto Follow-up Reminders</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="user-check" class="w-4 h-4 text-primary"></i><span>Easy 2-Minute Setup</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="lock" class="w-4 h-4 text-primary"></i><span>Safe &amp; Encrypted</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="shield-check" class="w-4 h-4 text-primary"></i><span>Official WhatsApp Business</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="zap" class="w-4 h-4 text-primary"></i><span>Instant Message Delivery</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="database" class="w-4 h-4 text-primary"></i><span>Customer Contact Sync</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="users" class="w-4 h-4 text-primary"></i><span>Upload Contacts via Spreadsheet</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4 text-primary"></i><span>See Who Read Your Messages</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="clock" class="w-4 h-4 text-primary"></i><span>Auto Follow-up Reminders</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="user-check" class="w-4 h-4 text-primary"></i><span>Easy 2-Minute Setup</span></div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/80 shrink-0"><i data-lucide="lock" class="w-4 h-4 text-primary"></i><span>Safe &amp; Encrypted</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WORKFLOW SANDBOX ── -->
+    <section id="workflow" class="py-24 px-6 border-y border-border/80 bg-secondary/20 relative">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-wider uppercase">
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+            How It Works
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">What Happens After You Send a Message?</h2>
+          <p class="text-sm text-muted-foreground leading-relaxed">Don't lose customers who don't reply right away. Set up simple rules so the app automatically follows up for you — no manual work needed. Click the buttons below to see how it works.</p>
+
+          <div class="inline-flex p-1 rounded-2xl bg-background border border-border shadow-sm mt-4">
+            <button id="pathReply" class="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 bg-primary text-primary-foreground"><i data-lucide="user-check" class="w-4 h-4"></i>Customer Replies &#9989;</button>
+            <button id="pathIgnore" class="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 text-muted-foreground hover:text-foreground"><i data-lucide="clock" class="w-4 h-4"></i>Customer Doesn't Reply &#9200;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-5xl mx-auto relative mt-8 z-10 pl-10 md:pl-0">
+          <svg class="hidden md:block absolute top-[70px] left-[12.5%] w-[75%] h-[2px] -z-10 pointer-events-none overflow-visible stroke-primary/20" fill="none">
+            <line x1="0" y1="0" x2="100%" y2="0" stroke-width="2.5" stroke-dasharray="6 6" class="animate-[dash_2s_linear_infinite]"></line>
+            <line x1="0" y1="0" x2="100%" y2="0" stroke-width="2.5" stroke="url(#neonGlow)" class="stroke-primary filter drop-shadow-[0_0_8px_rgba(37,211,102,0.6)]" style="stroke-dasharray:150 1000;animation:workflow-flow 8s linear infinite"></line>
+            <defs><linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--primary)"></stop><stop offset="100%" stop-color="var(--accent)"></stop></linearGradient></defs>
+          </svg>
+          <div class="md:hidden absolute top-[20px] bottom-[20px] left-[20px] w-[2px] bg-gradient-to-b from-primary via-primary/50 to-amber-500/50 -z-10"></div>
+
+          <!-- Step 1 -->
+          <div class="wstep p-5 rounded-2xl border bg-card transition-all duration-500 relative flex flex-col justify-between min-h-[140px] border-primary ring-1 ring-primary/20 scale-[1.02] shadow-lg">
+            <div class="md:hidden absolute left-[-28px] top-[24px] w-4 h-4 rounded-full bg-background border-2 border-primary flex items-center justify-center z-20"><div class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></div></div>
+            <div><span class="text-[10px] font-bold text-primary font-mono block mb-1">STEP 1</span><h4 class="font-display font-bold text-sm text-foreground">New Customer Added</h4><p class="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">You add a contact — from a spreadsheet upload or a chat — and they're ready to receive your messages.</p></div>
+            <div class="h-1.5 w-full bg-secondary rounded-full overflow-hidden mt-3"><div class="wfill h-full bg-primary" style="width:100%;transition:width 2500ms"></div></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wstep p-5 rounded-2xl border bg-card transition-all duration-500 relative flex flex-col justify-between min-h-[140px] border-border/60 opacity-80">
+            <div class="md:hidden absolute left-[-28px] top-[24px] w-4 h-4 rounded-full bg-background border-2 border-primary flex items-center justify-center z-20"><div class="w-1.5 h-1.5 rounded-full bg-primary/50"></div></div>
+            <div><span class="text-[10px] font-bold text-primary font-mono block mb-1">STEP 2</span><h4 class="font-display font-bold text-sm text-foreground">Your Message is Sent</h4><p class="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">The app automatically sends your WhatsApp message to that customer.</p></div>
+            <div class="h-1.5 w-full bg-secondary rounded-full overflow-hidden mt-3"><div class="wfill h-full bg-primary" style="width:0%;transition:width 2500ms"></div></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wstep p-5 rounded-2xl border bg-card transition-all duration-500 relative flex flex-col justify-between min-h-[140px] border-border/60 opacity-80">
+            <div class="md:hidden absolute left-[-28px] top-[24px] w-4 h-4 rounded-full bg-background border-2 border-primary flex items-center justify-center z-20"><div class="w-1.5 h-1.5 rounded-full bg-primary/50"></div></div>
+            <div><span class="text-[10px] font-bold text-primary font-mono block mb-1">STEP 3</span><h4 class="font-display font-bold text-sm text-foreground">Did They Reply?</h4><p class="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">The app checks if the customer responds within 2 hours.</p></div>
+            <div class="flex gap-2 mt-3">
+              <span id="badge-replied" class="text-[9px] px-2 py-0.5 rounded font-bold uppercase bg-green-500/10 text-green-600">Replied</span>
+              <span id="badge-noreply" class="text-[9px] px-2 py-0.5 rounded font-bold uppercase bg-secondary text-muted-foreground">No Reply</span>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wstep p-5 rounded-2xl border bg-card transition-all duration-500 relative flex flex-col justify-between min-h-[140px] border-border/60 opacity-80">
+            <div class="md:hidden absolute left-[-28px] top-[24px] w-4 h-4 rounded-full bg-background border-2 border-primary flex items-center justify-center z-20"><div class="w-1.5 h-1.5 rounded-full bg-primary/50"></div></div>
+            <div id="w4-reply"><span class="text-[10px] font-bold text-green-600 font-mono block mb-1">IF YES &#9989;</span><h4 class="font-display font-bold text-sm text-foreground">You Get Notified</h4><p class="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">The conversation moves to your inbox so you can continue the chat.</p></div>
+            <div id="w4-ignore" class="hidden"><span class="text-[10px] font-bold text-amber-600 font-mono block mb-1">IF NO &#9200;</span><h4 class="font-display font-bold text-sm text-foreground">A Follow-up is Sent Automatically</h4><p class="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">A gentle reminder message is sent the next day to bring them back.</p></div>
+            <div class="h-1.5 w-full bg-secondary rounded-full overflow-hidden mt-3"><div class="wfill h-full bg-primary" style="width:0%;transition:width 2500ms"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BENTO FEATURES ── -->
+    <section id="features" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-left space-y-4 mb-16 max-w-2xl reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-wider uppercase"><i data-lucide="layers" class="w-3.5 h-3.5"></i>Everything Your Business Needs</div>
+        <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">Built for Business Owners, Not Developers.</h2>
+        <p class="text-sm text-muted-foreground leading-relaxed">No complex setup. No technical knowledge required. Everything is designed so that you can start messaging your customers in minutes.</p>
+      </div>
+
+      <div id="bento" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="tilt-card md:col-span-2 rounded-3xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/40 transition-colors shadow-sm group glow-card reveal delay-100">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-foreground">All Customer Chats in One Place</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed max-w-xl">See and reply to every customer WhatsApp message from one dashboard — no more missed chats or forgotten follow-ups.</p>
+          </div>
+          <div class="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 space-y-3">
+            <div class="flex items-center justify-between text-[10px] font-bold text-muted-foreground border-b border-border/80 pb-2"><span>CONVERSATIONS</span><span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[9px]">3 Active Chats</span></div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-2 rounded-xl bg-card border border-border text-xs"><div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-[9px]">JD</div><div><div class="font-bold text-foreground">John Doe</div><div class="text-[10px] text-muted-foreground">Interested in pricing details</div></div></div><span class="text-[9px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-600 font-bold">Interested</span></div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-card border border-border text-xs"><div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-secondary text-foreground flex items-center justify-center font-bold text-[9px]">AS</div><div><div class="font-bold text-foreground">Amit Sharma</div><div class="text-[10px] text-muted-foreground">"When can we schedule a demo?"</div></div></div><span class="text-[9px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 font-bold">Demo Booked</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="tilt-card rounded-3xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/40 transition-colors shadow-sm group glow-card reveal delay-200">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="bot" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-foreground">Smart Auto-Replies</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">When a customer sends you a keyword like "price" or "demo", the app instantly replies with the right message — automatically, 24/7.</p>
+          </div>
+          <div class="mt-6 space-y-2 bg-secondary/40 p-4 rounded-2xl border border-border">
+            <div class="flex items-center justify-between text-[10px] font-bold text-muted-foreground border-b border-border/80 pb-2"><span>CUSTOMER TYPES</span><span>AUTO-REPLY SENT</span></div>
+            <div class="flex justify-between items-center text-xs"><span class="font-mono text-primary font-bold">#pricing</span><span class="text-muted-foreground">Price List Message</span></div>
+            <div class="flex justify-between items-center text-xs"><span class="font-mono text-primary font-bold">#demo</span><span class="text-muted-foreground">Demo Booking Message</span></div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="tilt-card rounded-3xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/40 transition-colors shadow-sm group glow-card reveal delay-300">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-foreground">Connect Your WhatsApp in 2 Minutes</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Link your WhatsApp Business number with just a few clicks. No coding, no complicated settings — just follow the on-screen guide.</p>
+          </div>
+          <div class="mt-6 p-4 bg-secondary/40 rounded-2xl border border-border flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="flex items-center gap-3 w-full justify-center relative z-10 py-2">
+              <div class="flex flex-col items-center"><div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 border border-blue-600/20 flex items-center justify-center"><span class="font-extrabold text-base lowercase select-none">f</span></div><span class="text-[8px] font-mono text-muted-foreground mt-1">WhatsApp</span></div>
+              <div class="flex-1 max-w-[80px] h-[2px] bg-gradient-to-r from-blue-600/30 via-primary/30 to-primary/30 relative"><div class="absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary animate-ping" style="left:50%"></div><i data-lucide="arrow-right-left" class="w-3 h-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-muted-foreground"></i></div>
+              <div class="flex flex-col items-center"><div class="w-10 h-10 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-sm"><i data-lucide="message-square" class="w-5 h-5"></i></div><span class="text-[8px] font-mono text-muted-foreground mt-1">Your Dashboard</span></div>
+            </div>
+            <div class="mt-2 text-center"><span class="inline-flex items-center gap-1 text-[9px] text-muted-foreground bg-background/80 px-2 py-0.5 rounded-full border border-border"><i data-lucide="lock" class="w-2.5 h-2.5 text-primary"></i>Fully Secure &amp; Encrypted</span></div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="tilt-card md:col-span-2 rounded-3xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/40 transition-colors shadow-sm group glow-card reveal delay-100">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-foreground">See Exactly How Your Messages Perform</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed max-w-xl">After sending, see who received your message, who read it, and who clicked — all in a simple visual report. No guessing.</p>
+          </div>
+          <div class="mt-6 rounded-2xl border border-border bg-secondary/40 p-5 space-y-4">
+            <div class="flex justify-between items-end">
+              <div class="space-y-1"><span class="text-[10px] font-bold text-muted-foreground uppercase">YOUR LAST CAMPAIGN</span><div class="text-lg font-black text-foreground">Festive Sale Message</div></div>
+              <div class="flex gap-4 text-[10px] font-bold text-muted-foreground"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span> Sent</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-500 inline-block"></span> Read</span></div>
+            </div>
+            <div class="grid grid-cols-4 gap-4 items-end pt-4 h-24 border-t border-border/80">
+              <div class="flex flex-col items-center gap-2"><div class="w-full bg-secondary rounded-t-lg relative overflow-hidden" style="height:100%"><div class="absolute bottom-0 left-0 right-0 top-0 bg-primary"></div></div><span class="text-[9px] font-bold text-muted-foreground">Sent (100%)</span></div>
+              <div class="flex flex-col items-center gap-2"><div class="w-full bg-secondary rounded-t-lg relative overflow-hidden" style="height:96%"><div class="absolute bottom-0 left-0 right-0 top-0 bg-primary/80"></div></div><span class="text-[9px] font-bold text-muted-foreground">Delivered (96%)</span></div>
+              <div class="flex flex-col items-center gap-2"><div class="w-full bg-secondary rounded-t-lg relative overflow-hidden" style="height:88%"><div class="absolute bottom-0 left-0 right-0 top-0 bg-cyan-500"></div></div><span class="text-[9px] font-bold text-muted-foreground">Read (88%)</span></div>
+              <div class="flex flex-col items-center gap-2"><div class="w-full bg-secondary rounded-t-lg relative overflow-hidden" style="height:34%"><div class="absolute bottom-0 left-0 right-0 top-0 bg-green-500"></div></div><span class="text-[9px] font-bold text-muted-foreground">Replied (34%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section id="faq" class="py-24 px-6 max-w-3xl mx-auto">
+      <div class="text-center space-y-4 mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-wider uppercase"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i>Common Questions</div>
+        <h2 class="font-display text-3xl font-black tracking-tight">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3 reveal delay-100">
+        <div class="faq-item border border-border bg-card rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-btn w-full px-6 py-5 text-left font-display font-bold text-sm text-foreground flex items-center justify-between gap-4 select-none hover:bg-secondary/40 transition-colors"><span>Do I need a separate WhatsApp number for this?</span><i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300"></i></button>
+          <div class="faq-panel transition-all duration-300 ease-in-out overflow-hidden max-h-0"><p class="p-6 text-xs leading-relaxed text-muted-foreground">Yes — you need a WhatsApp Business phone number. It can be a regular mobile or landline number. If the number is already on personal WhatsApp, you'll need to remove it from WhatsApp first. Don't worry, we guide you through every step.</p></div>
+        </div>
+        <div class="faq-item border border-border bg-card rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-btn w-full px-6 py-5 text-left font-display font-bold text-sm text-foreground flex items-center justify-between gap-4 select-none hover:bg-secondary/40 transition-colors"><span>Is this the real, official WhatsApp?</span><i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300"></i></button>
+          <div class="faq-panel transition-all duration-300 ease-in-out overflow-hidden max-h-0"><p class="p-6 text-xs leading-relaxed text-muted-foreground">Yes! We use WhatsApp's official business platform — the same one used by banks, airlines, and large brands. This means your messages won't be flagged as spam and your account is fully legitimate.</p></div>
+        </div>
+        <div class="faq-item border border-border bg-card rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-btn w-full px-6 py-5 text-left font-display font-bold text-sm text-foreground flex items-center justify-between gap-4 select-none hover:bg-secondary/40 transition-colors"><span>Can customers unsubscribe from my messages?</span><i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300"></i></button>
+          <div class="faq-panel transition-all duration-300 ease-in-out overflow-hidden max-h-0"><p class="p-6 text-xs leading-relaxed text-muted-foreground">Yes. Customers can reply "Stop" or tap an unsubscribe button and they won't receive further messages from you. This keeps your account safe and compliant with WhatsApp's rules.</p></div>
+        </div>
+        <div class="faq-item border border-border bg-card rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-btn w-full px-6 py-5 text-left font-display font-bold text-sm text-foreground flex items-center justify-between gap-4 select-none hover:bg-secondary/40 transition-colors"><span>Why is this cheaper than other WhatsApp tools?</span><i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300"></i></button>
+          <div class="faq-panel transition-all duration-300 ease-in-out overflow-hidden max-h-0"><p class="p-6 text-xs leading-relaxed text-muted-foreground">Most WhatsApp tools charge you extra on top of what WhatsApp itself charges. We don't. You pay a simple flat monthly fee for the software, and WhatsApp's standard message rates are charged directly — no hidden markup.</p></div>
+        </div>
+        <div class="faq-item border border-border bg-card rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-btn w-full px-6 py-5 text-left font-display font-bold text-sm text-foreground flex items-center justify-between gap-4 select-none hover:bg-secondary/40 transition-colors"><span>Can I manage all my customer chats in one place?</span><i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300"></i></button>
+          <div class="faq-panel transition-all duration-300 ease-in-out overflow-hidden max-h-0"><p class="p-6 text-xs leading-relaxed text-muted-foreground">Yes — every WhatsApp conversation lands in one inbox where you can reply, tag contacts, and schedule follow-ups so nothing slips through.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRICING ── -->
+    <section id="pricing" class="py-24 px-6 max-w-6xl mx-auto">
+      <div class="text-center space-y-4 mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-wider uppercase"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Simple Pricing</div>
+        <h2 class="font-display text-3xl md:text-5xl font-black tracking-tight leading-tight">Bring Your Own Number. Pay Only for the Platform.</h2>
+        <p class="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base leading-relaxed">Meta conversation costs are billed to you directly at cost — zero per-message markup. Pick a flat platform plan for the dashboard, CRM and automation engine.</p>
+      </div>
+
+      <div class="flex justify-center mb-14 reveal"><span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Billed once a year<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 text-[9px] font-extrabold tracking-normal">Best value</span></span></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <!-- Standard -->
+        <div class="tilt-card rounded-3xl border-2 border-primary bg-card p-8 flex flex-col justify-between hover:border-primary/60 transition-all shadow-md group glow-card reveal relative scale-[1.02] md:translate-y-[-4px] z-10">
+          <span class="absolute -top-3 right-6 text-[9px] font-extrabold uppercase tracking-widest bg-primary text-primary-foreground px-3 py-1 rounded-full shadow-md">Most Popular</span>
+          <div>
+            <div class="font-display text-lg font-black mb-1 text-foreground">Standard</div>
+            <div class="text-xs text-muted-foreground mb-6">Everything you need to run WhatsApp on one number</div>
+            <div class="mb-1"><span class="font-display text-4xl font-extrabold text-foreground">&#8377;24,000</span><span class="text-xs text-muted-foreground ml-1">/ year</span></div>
+            <div class="text-[11px] text-muted-foreground mb-6">WhatsApp message costs paid to Meta separately</div>
+            <div class="h-px bg-border/60 mb-6"></div>
+            <ul class="space-y-3.5 text-xs text-muted-foreground">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="text-foreground font-medium">1 WhatsApp number</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="text-foreground font-medium">Unlimited contacts &amp; campaigns</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="text-foreground font-medium">Unlimited message templates</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Unified inbox, CRM &amp; lead pipeline</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Broadcasts, auto-replies &amp; follow-ups</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>QR lead capture, reports &amp; billing dashboard</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="text-foreground font-medium">Zero per-message markup</span></li>
+            </ul>
+          </div>
+          <div class="mt-8"><a href="https://whatsapp.bhayaniinnovations.com/login" class="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider hover:bg-primary/95 transition-all shadow-md shadow-primary/10">Get Started <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a></div>
+        </div>
+
+        <!-- Business -->
+        <div class="tilt-card rounded-3xl border border-border bg-card p-8 flex flex-col justify-between hover:border-primary/40 transition-all shadow-sm group glow-card reveal relative">
+          <div>
+            <div class="font-display text-lg font-black mb-1 text-foreground">Business</div>
+            <div class="text-xs text-muted-foreground mb-6">For businesses running more than one WhatsApp number</div>
+            <div class="mb-1"><span class="font-display text-4xl font-extrabold text-foreground">Contact us</span></div>
+            <div class="text-[11px] text-muted-foreground mb-6">Custom pricing for multiple numbers</div>
+            <div class="h-px bg-border/60 mb-6"></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-primary mb-3">Everything in Standard, plus</div>
+            <ul class="space-y-3.5 text-xs text-muted-foreground">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="text-foreground font-medium">Multiple WhatsApp numbers</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Manage many businesses / clients in one place</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Priority support &amp; onboarding help</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Custom pricing for your volume</span></li>
+            </ul>
+          </div>
+          <div class="mt-8"><a href="mailto:hello@bhayaniinnovations.com?subject=Business%20Plan%20Enquiry" class="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-border text-xs font-bold uppercase tracking-wider hover:bg-secondary transition-colors">Contact Us <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FOOTER ── -->
+    <footer class="border-t border-border/80 py-16 px-6 relative">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center"><i data-lucide="message-square" class="w-4 h-4"></i></div><span class="font-display font-black text-sm tracking-tight">WABABA</span></div>
+          <p class="text-[11px] text-muted-foreground leading-relaxed max-w-xs">Simple, modern CRM &amp; broadcast automation tool built directly on the Official WhatsApp Business Cloud API.</p>
+          <span class="text-[10px] text-muted-foreground block">&copy; <span id="year">2026</span> WABABA. All rights reserved.</span>
+        </div>
+        <div class="space-y-3">
+          <h5 class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Product</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#features" class="text-muted-foreground hover:text-foreground transition-colors">Core Features</a></li>
+            <li><a href="#workflow" class="text-muted-foreground hover:text-foreground transition-colors">Workflows</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h5 class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Legal &amp; Policy</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://whatsapp.bhayaniinnovations.com/privacy-policy" class="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
+            <li><a href="https://whatsapp.bhayaniinnovations.com/terms" class="text-muted-foreground hover:text-foreground transition-colors">Terms of Service</a></li>
+            <li><a href="https://whatsapp.bhayaniinnovations.com/data-deletion" class="text-muted-foreground hover:text-foreground transition-colors">Data Deletion Request</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h5 class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Verification</h5>
+          <div class="flex items-center gap-2 p-2 bg-secondary/80 rounded-xl border border-border/80 text-[10px] text-muted-foreground"><i data-lucide="shield-check" class="w-5 h-5 text-primary shrink-0"></i><span>Compliant with official Meta terms of usage &amp; privacy guidelines.</span></div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-border/60 text-center">
+        <p class="text-[10px] text-muted-foreground leading-relaxed max-w-3xl mx-auto">WABABA is an independent product and is not affiliated with, endorsed by, or sponsored by WhatsApp LLC, Meta Platforms, Inc, or any of their affiliate companies. WhatsApp is a registered trademark of WhatsApp LLC. Facebook and Meta are registered trademarks of Meta Platforms, Inc.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.323.0/dist/umd/lucide.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

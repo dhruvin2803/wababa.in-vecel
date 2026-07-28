@@ -1,0 +1,9 @@
+# dependencies (not used at runtime; CSS is precompiled into dist/)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
